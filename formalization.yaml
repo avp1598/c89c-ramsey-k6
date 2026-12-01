@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Upper Bound C_89c <= 0.7406877630 * 2^(-14) for the Ramsey Multiplicity of K_6
+  description: >-
+    Self-contained Lean 4 + Mathlib4 formalization proving the exact rational upper bound
+    C_89c <= 291642684592835492281149 / 6451130939727446197512699904 = 0.7406877629693398... * 2^(-14)
+    <= 0.7406877630 * 2^(-14) for the Ramsey multiplicity constant of K_6, strictly improving
+    [Jac2026] (0.740698319065961... * 2^(-14)) by 1.425155 * 10^(-5) relative. The witness is a
+    vertex-transitive 2048-block non-Cayley balanced sign-split refinement of [Jac2026]'s VO^-(10,2)
+    step graphon indexed by (u, v, w, a) in F_2^3 x F_2^4 x F_2^3 x F_2 taking only three exact
+    rational values {0, 49/113, 1} (p = 81/113, delta = 32/113). Internally in Solution modules,
+    symplectic character orthogonality over u in F_2^3 and bipartite Eulerian subgraph expansion over
+    a in F_2 reduce the 2048-block K_6 homomorphism density to 26 GL(3,2)-orbits for the base term
+    (291646848250972314368829 / 6451130939727446197512699904) plus three S_6-orbits (C_4, C_6, K_{2,4})
+    for the frustrated sign-split perturbation (-4163658136822087680 / 6451130939727446197512699904).
+    The formal proof derives the asymptotic finite-graph upper bound from the step graphon via
+    probabilistic blow-up averaging and checks all algebraic and arithmetic identities inside Lean's
+    kernel using only standard axioms [propext, Quot.sound, Classical.choice] (zero sorry, zero
+    native_decide).
+  authors:
+    - Aditya Veer Parmar (Inductive ML / canonical.ml)
+  responsible_maintainers:
+    - Aditya Veer Parmar (@avp1598)
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C35
+    - 05D10
+sources:
+  - title: >-
+      2048-Block Non-Cayley Balanced Sign-Split Refinement of VO^-(10,2) for the Ramsey Multiplicity
+      of K_6 (C_89c <= 291642684592835492281149 / 6451130939727446197512699904)
+    authors:
+      - Aditya Veer Parmar
+    type: original-proof
+    id: https://github.com/avp1598/c89c-ramsey-k6
+    relationship: formalizes
+    author_endorsement: participated
+    note: Original construction discovered using inductiveML/quench v2.0.0 and formalized directly in Lean 4.
+  - title: >-
+      Certified VO^-(10,2) + 32-cut step graphon and Lean 4 formalization for the Ramsey multiplicity of K_6
+    authors:
+      - Jacob (@Jac0xb)
+    type: other
+    id: https://github.com/Jac0xb/c89c-ramsey-k6-lean/tree/7fbd2cd272f753e1a41c5f5f7a98fe24b89738ce
+    relationship: background
+    author_endorsement: not-contacted
+    note: Prior world record (0.740698319065961... * 2^-14) refined by our non-Cayley balanced sign-split phase psi_4.
+  - title: teorth/optimizationproblems — Constant 89c (Ramsey multiplicity constant of K_6)
+    authors:
+      - Terence Tao
+      - Damek Davis
+      - Paata Ivanisvili
+    type: other
+    id: https://teorth.github.io/optimizationproblems/constants/89c.html
+    relationship: background
+    author_endorsement: not-contacted
+    note: Leaderboard problem definition and historical bounds for C_89c.
+related_formalizations:
+  - id: https://github.com/Jac0xb/c89c-ramsey-k6-lean/tree/7fbd2cd272f753e1a41c5f5f7a98fe24b89738ce
+    relationship: supersedes
+    note: Independent formalization strictly improving [Jac2026]'s upper bound by > 1.425e-5 relative.
+status:
+  scope: >-
+    Proves all three compared theorems in Challenge.lean unconditionally from finite 2-colorings of K_n:
+    c89c_le_exact, c89c_le_07406877630_mul_2pow_neg14, and c89c_strictly_improves_jac2026_by_1e5.
+    Zero external hypotheses, zero sorry in Solution modules, zero native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: QuenchCerts.c89c_le_exact
+      file: QuenchCerts/Constant_89c.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: QuenchCerts.c89c_le_07406877630_mul_2pow_neg14
+      file: QuenchCerts/Constant_89c.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: QuenchCerts.c89c_strictly_improves_jac2026_by_1e5
+      file: QuenchCerts/Constant_89c.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: other
+      framework: inductiveML/quench v2.0.0
+      tool_setup: >-
+        GPU evolutionary search arena built on inductiveML/quench v2.0.0
+        (commit 8db3223955a1b65747d209c7b9a70125d2330d08) with 16-island MAP-Elites + 1024-way Warp-SupGen
+        and OpenMP Tier-2 Tabu polisher on 1x NVIDIA RTX PRO 6000 Blackwell (sm_120, 0 register spills).
+        Evaluated 6.19e10 candidate sign lifts in 120.0s (516.0M evals/s); world-record sign phase
+        discovered at t = 9.4s (burst 1).
+      cost:
+        wall_time: 120 seconds GPU search
+        hardware: 1x NVIDIA RTX PRO 6000 Blackwell
+    - method: agent
+      models:
+        - Antigravity (Google DeepMind)
+      framework: Antigravity CLI
+      tool_setup: >-
+        AI-assisted mathematical reduction (symplectic/Eulerian collapse), Lean 4 + Mathlib4
+        formalization, standalone 77-line pure Python 3 stdlib Fraction verifier, and independent
+        literal 2048x2048 C++ recount under human direction and review by Aditya Veer Parmar.
+  notes: >-
+    Witness discovery used GPU evolutionary search (inductiveML/quench v2.0.0); proof architecture,
+    Lean 4 formalization, and independent verifiers were prepared with AI assistance (Antigravity /
+    Google DeepMind) under human direction and review by Aditya Veer Parmar. Every mathematical claim
+    is mechanically verified end-to-end by Lean 4's kernel (standard axioms only, zero sorry, zero
+    native_decide) and corroborated by two independent zero-float exact evaluators.
+fidelity:
+  divergences: >-
+    None known. ramseyMultiplicityK6 is defined as Filter.limsup_{n -> infty} (min_c k_6(K_n, c) / C(n, 6))
+    over all edge 2-colorings of K_n; by standard averaging monotonicity of monochromatic clique density,
+    this coincides with the limit on constants/89c.md (and proving limsup <= B implies lim <= B).
+review:
+  status: author-verified
+  reviewers:
+    - Aditya Veer Parmar (@avp1598)
+  notes: >-
+    Definitions, theorem statements, exact rational decomposition, and Lean 4 kernel / leanchecker
+    outputs reviewed by Aditya Veer Parmar. Independently corroborated by scripts/verify_89c.py
+    (77 lines, pure Python 3 stdlib Fractions, 1.3s) and scripts/verify_direct_2048.cpp (literal
+    2048x2048 zero-shortcut recount).
+alignment:
+  namespace: QuenchCerts
+  statements:
+    - source: Exact rational upper bound C_89c <= 291642684592835492281149 / 6451130939727446197512699904
+      lean: QuenchCerts.c89c_le_exact
+      module: Challenge
+      status: proved
+      note: Certified via 2048-block step graphon W89c and probabilistic blow-up averaging.
+    - source: Decimal upper bound C_89c <= 0.7406877630 * 2^(-14)
+      lean: QuenchCerts.c89c_le_07406877630_mul_2pow_neg14
+      module: Challenge
+      status: proved
+      note: Direct rational arithmetic corollary of c89c_le_exact.
+    - source: Strict > 1e-5 relative improvement over [Jac2026]
+      lean: QuenchCerts.c89c_strictly_improves_jac2026_by_1e5
+      module: Challenge
+      status: proved
+      note: Proves C_89c < Jac2026 * (1 - 10^(-5)).
+acknowledgements: >-
+  Credits to Jacob (@Jac0xb) for the VO^-(10,2) + 32-cut Cayley graphon [Jac2026],
+  inductiveML/quench v2.0.0 for GPU search, and the Lean 4 / Mathlib4 / Palomar communities.

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuenchCerts.c89c_le_exact",
+    "QuenchCerts.c89c_le_07406877630_mul_2pow_neg14",
+    "QuenchCerts.c89c_strictly_improves_jac2026_by_1e5"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
