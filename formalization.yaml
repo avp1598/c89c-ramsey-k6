@@ -37,7 +37,7 @@ sources:
       - Aditya Veer Parmar
     type: original-proof
     id: https://github.com/avp1598/c89c-ramsey-k6
-    relationship: formalizes
+    relationship: other
     author_endorsement: participated
     note: Original construction discovered using inductiveML/quench v2.0.0 and formalized directly in Lean 4.
   - title: >-
